@@ -18,12 +18,8 @@ class RegisterController extends Controller {
 
     public function register( RegisterRequest $request ) {
 
-        $validated = $request->validated();
+        $user = $this->registerService->register($request->validated());
 
-        $user = $this->registerService->register($validated);
-
-        $user->load("profile");
-
-        return $this->sendResponse($user, 'Sikeres regisztráció'); 
+        return $this->sendResponse($user->load('profile'), 'User registered successfully.', 201);
     }
 }
