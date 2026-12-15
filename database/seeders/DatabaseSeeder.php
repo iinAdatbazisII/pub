@@ -19,5 +19,7 @@ class DatabaseSeeder extends Seeder
 
             DrinkSeeder::class,
        ]);
+
+       $this->call(CitySeeder::class);
     }
 }

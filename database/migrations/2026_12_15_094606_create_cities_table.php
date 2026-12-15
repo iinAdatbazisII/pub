@@ -13,9 +13,14 @@ return new class extends Migration
     {
         Schema::create('cities', function (Blueprint $table) {
             $table->id();
+            $table->string("name");
             $table->timestamps();
         });
     }
+
+    public function run(): void{
+        City::factory()->count(10)->create();
+    }   
 
     /**
      * Reverse the migrations.
