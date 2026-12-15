@@ -6,9 +6,11 @@ use App\Http\Controllers\api\DrinkController;
 use App\Http\Controllers\api\PackageController;
 use App\Http\Controllers\api\TypeController;
 use App\Http\Controllers\api\RegisterController;
+use App\Http\Controllers\api\UserController;
 
 //User
 Route::post( "/register", [ RegisterController::class, "register" ]);
+Route::get("/users", [UserController::class, "getUsers"]);
 
 // Italok
 Route::get( "/drinks", [ DrinkController::class, "getDrinks" ]);

@@ -11,7 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['id','name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -23,6 +23,12 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    protected $attributes = [
+        "role" => "user",
+        "login_counter" => 0,
+        "ban_time" => null,
+    ];
 
     public function profile() {
 

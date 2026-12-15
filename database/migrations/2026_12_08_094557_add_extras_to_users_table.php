@@ -15,7 +15,7 @@ return new class extends Migration
 
             $table->enum( "role", [ "super", "admin", "user" ])->after( "password" );
             $table->integer( "login_counter" )->after( "role" );
-            $table->timestamp( "ban_time" )->after( "login_counter" );
+            $table->timestamp( "ban_time" )->after( "login_counter" )->nullable();
 
         });
     }
