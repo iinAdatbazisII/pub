@@ -11,6 +11,7 @@ use App\Http\Controllers\api\UserController;
 //User
 Route::post( "/register", [ RegisterController::class, "register" ]);
 Route::get("/users", [UserController::class, "getUsers"]);
+Route::delete('/users', [UserController::class, 'deleteAllUsers']);
 
 // Italok
 Route::get( "/drinks", [ DrinkController::class, "getDrinks" ]);

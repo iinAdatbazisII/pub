@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Hash;
 
 class RegisterService {
 
-    public function register(array $data) : User{
+    public function register(array $data){
 
         $user = DB::transaction(function () use($data) {
             $user = User::create([
@@ -17,7 +17,6 @@ class RegisterService {
                 "password" => Hash::make($data["password"])
                 
             ]);
-
             return $user;   
         });
 
@@ -27,6 +26,6 @@ class RegisterService {
             "address" =>$data["address"],
         ]);        
 
-        return $user;
+        // return $user;
     }
 }

@@ -19,4 +19,11 @@ class UserController extends Controller{
 
         return $this->sendResponse($users);
     }
+
+    public function deleteAllUsers()
+{
+        $this->userService->deleteAll();
+
+        return $this->sendResponse(null, 'All users deleted successfully.');
+}
 }
